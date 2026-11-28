@@ -10,6 +10,7 @@
   };
 
   const formatHomeDate = value => {
+    if (value == null || value === "") return "Time not reported";
     const date = new Date(value);
     if (!Number.isFinite(date.getTime())) return "Time not reported";
     return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date);
@@ -24,7 +25,11 @@
 
   function renderHomeActivity() {
     const rows = typeof recentDecisionRows !== "undefined" && Array.isArray(recentDecisionRows)
-      ? recentDecisionRows.slice(0, 5)
+      ? recentDecisionRows.slice().sort((left, right) => {
+          const leftTime = Date.parse(left.timestamp || "");
+          const rightTime = Date.parse(right.timestamp || "");
+          return (Number.isFinite(rightTime) ? rightTime : 0) - (Number.isFinite(leftTime) ? leftTime : 0);
+        }).slice(0, 5)
       : [];
     activityRoot.replaceChildren();
     setHomeText("homeActivityMeta", rows.length
