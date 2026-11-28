@@ -1900,7 +1900,7 @@ function setActiveNavigation(sectionId) {
 
 function syncWorkspaceFromHash() {
   const sectionId = decodeURIComponent(window.location.hash.slice(1));
-  setActiveNavigation(sectionId || "decision-lab");
+  setActiveNavigation(sectionId || "overview");
   window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 }
 
