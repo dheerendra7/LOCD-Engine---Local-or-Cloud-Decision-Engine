@@ -750,7 +750,7 @@ test("workspace navigation shows one page at a time and maps nested links to the
   const pageIds = [...html.matchAll(/<section id="([^"]+)" class="page-section[^"]*">/g)].map(match => match[1]);
   assert.ok(pageIds.length >= 7, "all product workspaces should remain present");
   assert.equal(navLinks.filter(match => /aria-current="page"/.test(match[0])).length, 1);
-  assert.match(html, /data-nav="decision-lab"[^>]*aria-current="page"/);
+  assert.match(html, /data-nav="overview"[^>]*aria-current="page"/);
   assert.match(script, /function setActiveNavigation\(sectionId\)/);
   assert.match(script, /function syncWorkspaceFromHash\(\)/);
   assert.match(script, /window\.addEventListener\("hashchange", syncWorkspaceFromHash\)/);
@@ -1092,14 +1092,14 @@ test("dashboard access onboarding never embeds or persists the deployment API ke
 });
 
 
-test("Decision Studio is the primary entry point and reliability is grouped under observability", async () => {
+test("Workspace home is the primary entry point and reliability is grouped under observability", async () => {
   const html = await readFile(new URL("index.html", webRoot), "utf8");
   const decisionStart = html.indexOf('<section id="decision-lab"');
   const overviewStart = html.indexOf('<section id="overview"');
   const telemetryStart = html.indexOf('<section id="telemetry"');
   const systemStart = html.indexOf('<section id="system-settings"');
-  assert.ok(decisionStart >= 0 && decisionStart < overviewStart, "Decision Studio should be the first workspace");
-  assert.match(html, /data-nav="decision-lab"[^>]*aria-current="page"/);
+  assert.ok(overviewStart >= 0 && overviewStart < decisionStart, "Workspace home should be the first workspace");
+  assert.match(html, /data-nav="overview"[^>]*aria-current="page"/);
   assert.match(html, /<h1>Decision Studio<\/h1>/);
   assert.match(html, /id="decide"/);
   assert.match(html, /id="output"/);
@@ -1170,7 +1170,7 @@ test("decision activity explorer provides tenant-history filters and metadata-on
 
 test("all LOCD workspaces use one consistent page hierarchy and grouped navigation", async () => {
   const html = await readFile(new URL("index.html", webRoot), "utf8");
-  const groups = ["Plan &amp; decide", "Control &amp; govern", "Observe", "Developer tools", "Administration"];
+  const groups = ["Workspace", "Control &amp; govern", "Observe", "Developer tools", "Administration"];
   for (const group of groups) assert.ok(html.includes(group), "missing navigation group: " + group);
   for (const id of [
     "decision-lab", "overview", "target-registry", "policy-workbench",
@@ -1180,7 +1180,11 @@ test("all LOCD workspaces use one consistent page hierarchy and grouped navigati
     const next = html.indexOf('<section id="', start + 1);
     assert.ok(start >= 0, "missing workspace: " + id);
     const page = html.slice(start, next < 0 ? html.length : next);
-    assert.match(page, /class="page-heading/, id + " must use the shared page heading");
+    if (id === "overview") {
+      assert.match(page, /class="wh-hero-panel/, "overview must use the dedicated workspace-home hero");
+    } else {
+      assert.match(page, /class="page-heading/, id + " must use the shared page heading");
+    }
     assert.match(page, /<h1>/, id + " must expose a single top-level page title");
   }
 });
@@ -1230,4 +1234,51 @@ test("LOCD public site and console share one legible typography system", async (
   assert.match(css, /\.app-shell h1\s*\{[^}]*font-weight:\s*700/s);
   assert.match(css, /\.lm-product-visual :where\([^}]*font-size:\s*9px/s);
   assert.match(css, /\.app-shell \.data-table\s*\{\s*font-size:\s*12px/);
+});
+
+
+test("workspace home is the default console route and keeps all tenant data hooks", async () => {
+  const html = await readFile(new URL("index.html", webRoot), "utf8");
+  const script = await readFile(new URL("app.js", webRoot), "utf8");
+  const sections = [...html.matchAll(/<section id="([^"]+)" class="page-section[^"]*">/g)].map(match => match[1]);
+  assert.equal(sections[0], "overview");
+  assert.ok(sections.indexOf("overview") < sections.indexOf("decision-lab"));
+  assert.match(script, /setActiveNavigation\(sectionId \|\| "overview"\)/);
+  for (const id of [
+    "targetCount", "decisionCount", "successRate", "avgLatency", "healthState",
+    "readinessState", "runtimeVersion", "probeCount", "telemetryBackend",
+    "policyBackend", "executionAdapters", "metrics", "systemStatus", "readinessChecks",
+    "apiAccessNotice", "freePreviewNotice", "homeActivityList", "homeTargetList"
+  ]) {
+    assert.match(html, new RegExp('id="' + id + '"'), "missing workspace-home data hook: " + id);
+  }
+  assert.match(html, /href="#overview">Open console/);
+  assert.match(html, /href="#decision-lab">New placement/);
+  assert.match(html, /workspace-home\.css/);
+  assert.match(html, /workspace-home\.js/);
+});
+
+test("workspace home summaries render only tenant API data using safe DOM text nodes", async () => {
+  const html = await readFile(new URL("index.html", webRoot), "utf8");
+  const renderer = await readFile(new URL("workspace-home.js", webRoot), "utf8");
+  assert.match(html, /id="homeActivityList"[^>]*aria-live="polite"/);
+  assert.match(html, /id="homeTargetList"[^>]*aria-live="polite"/);
+  assert.match(renderer, /recentDecisionRows/);
+  assert.match(renderer, /registeredTargets/);
+  assert.match(renderer, /MutationObserver/);
+  assert.match(renderer, /createElement/);
+  assert.match(renderer, /textContent/);
+  assert.doesNotMatch(renderer, /innerHTML|outerHTML/);
+  assert.doesNotMatch(renderer, /localStorage\./);
+});
+
+test("workspace home uses responsive product surfaces and keyboard-friendly focus states", async () => {
+  const css = await readFile(new URL("workspace-home.css", webRoot), "utf8");
+  assert.match(css, /\.wh-hero-panel/);
+  assert.match(css, /\.wh-stat-grid/);
+  assert.match(css, /\.wh-main-grid/);
+  assert.match(css, /@media \(max-width: 1120px\)/);
+  assert.match(css, /@media \(max-width: 820px\)/);
+  assert.match(css, /@media \(max-width: 560px\)/);
+  assert.match(css, /prefers-reduced-motion/);
 });
