@@ -89,3 +89,13 @@ test("console navigation rail carries the same restrained grid surface as the wo
   assert.match(css, /linear-gradient\(rgba\(112,108,93,.035\) 1px, transparent 1px\)/);
   assert.match(css, /body\.app-mode \.sidebar \.nav-link\.active\s*\{[^}]*background:\s*rgba\(255,253,248/);
 });
+
+
+test("console API-scope notice has a clear icon, message and responsive action layout", async () => {
+  const css = await readFile(path.join(root, "workspace-home.css"), "utf8");
+  assert.match(css, /body\.app-mode \.decision-access-note\s*\{[^}]*display:\s*grid/);
+  assert.match(css, /body\.app-mode \.decision-access-note\s*\{[^}]*grid-template-columns:\s*30px minmax\(0, 1fr\) auto/);
+  assert.match(css, /body\.app-mode \.decision-access-note > div\s*\{[^}]*min-width:\s*0/);
+  assert.match(css, /body\.app-mode \.decision-access-note a\s*\{[^}]*white-space:\s*nowrap/);
+  assert.match(css, /@media \(max-width:\s*760px\)/);
+});
