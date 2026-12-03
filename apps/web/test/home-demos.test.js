@@ -52,3 +52,21 @@ test("examples are labelled and are never automatically submitted", async () => 
   assert.match(script, /Copy example request/);
   assert.doesNotMatch(script, /fetch\(["']\/v1\/(decide|hybrid-plan)/);
 });
+
+test("walkthrough navigation sits above the guide and does not pin over its content", async () => {
+  const css = await readFile(path.join(root, "home-demos.css"), "utf8");
+  assert.match(css, /\.lm-demo-layout\s*\{\s*display:\s*block/);
+  assert.match(css, /\.lm-demo-sidebar\s*\{[^}]*position:\s*relative/);
+  assert.match(css, /\.lm-demo-sidebar\s*\{[^}]*border-bottom:/);
+  assert.match(css, /\.lm-demo-header\s*\{[^}]*position:\s*relative/);
+  assert.match(css, /\.lm-demo-side-column\s*\{\s*position:\s*static/);
+  assert.match(css, /lm-demo-page-enter/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("console sidebar uses the homepage warm-light palette instead of a dark panel", async () => {
+  const css = await readFile(path.join(root, "workspace-home.css"), "utf8");
+  assert.match(css, /body\.app-mode \.sidebar\s*\{[^}]*background:\s*rgba\(247,246,239/);
+  assert.match(css, /body\.app-mode \.nav-link\.active\s*\{[^}]*rgba\(165,42,52/);
+  assert.doesNotMatch(css, /background:\s*#252520/);
+});

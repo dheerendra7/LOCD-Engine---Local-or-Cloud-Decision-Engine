@@ -1,20 +1,38 @@
-/* LOCD workspace home — warm mineral surfaces, restrained brand red and clear operational hierarchy. */
+/* LOCD workspace home — shared warm-light surfaces and restrained brand red. */
 body.app-mode .sidebar {
-  background: #252520;
-  border-right-color: #3b3a33;
+  background: rgba(247,246,239,.94);
+  border-right-color: #dedcd1;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.72);
+  backdrop-filter: blur(18px);
 }
 body.app-mode .brand-mark {
-  background: #f2e9e0;
-  color: #842f37;
-  box-shadow: none;
+  border-color: #92242d;
+  background: #a52a34;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(165,42,52,.12);
+}
+body.app-mode .brand-name { color: #282922; }
+body.app-mode .brand-caption,
+body.app-mode .nav-caption { color: #808277; }
+body.app-mode .nav-link { color: #50534a; }
+body.app-mode .nav-link svg { color: #808277; }
+body.app-mode .nav-link:hover {
+  color: #282922;
+  background: rgba(255,255,255,.72);
 }
 body.app-mode .nav-link.active {
-  color: #fff8f4;
-  background: rgba(169, 57, 64, .16);
-  box-shadow: inset 0 0 0 1px rgba(202, 112, 111, .22);
+  color: #8e2730;
+  background: rgba(165,42,52,.075);
+  box-shadow: inset 0 0 0 1px rgba(165,42,52,.14);
 }
-body.app-mode .nav-link.active::before { background: #bb5960; }
-body.app-mode .nav-link.active svg { color: #e39a99; }
+body.app-mode .nav-link.active::before { background: #a52a34; }
+body.app-mode .nav-link.active svg { color: #a52a34; }
+body.app-mode .sidebar-footer { border-top-color: #dedcd1; }
+body.app-mode .environment-label,
+body.app-mode .sidebar-footnote { color: #686b61; }
+body.app-mode .environment-value { color: #282922; }
+body.app-mode .nav-link { transition: background .2s ease, color .2s ease, transform .25s cubic-bezier(.22,1,.36,1); }
+body.app-mode .nav-link:hover { transform: translateX(2px); }
 body.app-mode .content { padding-top: 28px; }
 .wh-page { max-width: 1580px; }
 .wh-hero-panel {
