@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+test("public platform cards expose matching accessible walkthrough routes", async () => {
+  const html = await readFile(path.join(root, "index.html"), "utf8");
+  const script = await readFile(path.join(root, "home-demos.js"), "utf8");
+  const cardIds = [...html.matchAll(/data-demo-open="([a-z-]+)"/g)].map(match => match[1]);
+  const demoIds = [...script.matchAll(/\bid: "([a-z-]+)"/g)].map(match => match[1]);
+  assert.equal(cardIds.length, 5);
+  assert.equal(new Set(cardIds).size, 5);
+  for (const id of cardIds) {
+    assert.ok(demoIds.includes(id), "walkthrough definition missing for " + id);
+    assert.ok(html.includes('aria-label="Open ' + id.replace(/-/g, " ") + ' walkthrough"'));
+  }
+});
+
+test("walkthrough page has a modal shell, history navigation and keyboard support", async () => {
+  const html = await readFile(path.join(root, "index.html"), "utf8");
+  const script = await readFile(path.join(root, "home-demos.js"), "utf8");
+  assert.match(html, /id="home-demo-page"[^>]*role="dialog"/);
+  assert.match(html, /aria-modal="true"/);
+  assert.match(html, /id="home-demo-content"/);
+  assert.match(script, /addEventListener\("popstate", syncFromUrl\)/);
+  assert.match(script, /event\.key === "Escape"/);
+  assert.match(script, /event\.key !== "Tab"/);
+  assert.match(script, /data-demo-console/);
+});
+
+test("mac-style preview controls are real buttons with close, minimize and maximize behaviour", async () => {
+  const html = await readFile(path.join(root, "index.html"), "utf8");
+  const script = await readFile(path.join(root, "home-demos.js"), "utf8");
+  const css = await readFile(path.join(root, "home-demos.css"), "utf8");
+  for (const action of ["close", "minimize", "maximize"]) {
+    assert.ok(html.includes('data-preview-window-action="' + action + '"'));
+    assert.ok(script.includes('action === "' + action + '"'), "missing action handler: " + action);
+  }
+  assert.match(html, /id="lm-preview-reopen"/);
+  assert.match(css, /\.lm-window-close\s*\{\s*background:#ff6058/);
+  assert.match(css, /\.lm-window-minimize\s*\{\s*background:#ffbd2e/);
+  assert.match(css, /\.lm-window-maximize\s*\{\s*background:#28c840/);
+});
+
+test("examples are labelled and are never automatically submitted", async () => {
+  const script = await readFile(path.join(root, "home-demos.js"), "utf8");
+  assert.match(script, /Example request only/);
+  assert.match(script, /public walkthrough never sends a workload/);
+  assert.match(script, /Copy example request/);
+  assert.doesNotMatch(script, /fetch\(["']\/v1\/(decide|hybrid-plan)/);
+});
