@@ -468,3 +468,12 @@ body.app-mode .decision-access-note a:hover {
     justify-self: start;
   }
 }
+
+
+/* The console now uses a light workspace surface at every viewport width. */
+body.app-mode .decision-page-heading h1 {
+  color: #282922;
+}
+body.app-mode .decision-page-heading p {
+  color: #5c5b53;
+}
