@@ -10,7 +10,7 @@ test("public platform cards expose matching accessible walkthrough routes", asyn
   const html = await readFile(path.join(root, "index.html"), "utf8");
   const script = await readFile(path.join(root, "home-demos.js"), "utf8");
   const cardIds = [...html.matchAll(/data-demo-open="([a-z-]+)"/g)].map(match => match[1]);
-  const demoIds = [...script.matchAll(/\bid: "([a-z-]+)"/g)].map(match => match[1]);
+  const demoIds = [...script.matchAll(/\bid:\s*"([a-z-]+)"/g)].map(match => match[1]);
   assert.equal(cardIds.length, 5);
   assert.equal(new Set(cardIds).size, 5);
   for (const id of cardIds) {
