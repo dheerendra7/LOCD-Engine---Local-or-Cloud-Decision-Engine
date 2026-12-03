@@ -99,3 +99,10 @@ test("console API-scope notice has a clear icon, message and responsive action l
   assert.match(css, /body\.app-mode \.decision-access-note a\s*\{[^}]*white-space:\s*nowrap/);
   assert.match(css, /@media \(max-width:\s*760px\)/);
 });
+
+
+test("console page heading keeps strong contrast on the light workspace theme", async () => {
+  const css = await readFile(path.join(root, "workspace-home.css"), "utf8");
+  assert.match(css, /body\.app-mode \.decision-page-heading h1\s*\{[^}]*color:\s*#282922/);
+  assert.match(css, /body\.app-mode \.decision-page-heading p\s*\{[^}]*color:\s*#5c5b53/);
+});
