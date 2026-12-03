@@ -70,3 +70,22 @@ test("console sidebar uses the homepage warm-light palette instead of a dark pan
   assert.match(css, /body\.app-mode \.nav-link\.active\s*\{[^}]*rgba\(165,42,52/);
   assert.doesNotMatch(css, /background:\s*#252520/);
 });
+
+
+test("console Decision Studio workflow steps are stacked, readable cards on desktop", async () => {
+  const css = await readFile(path.join(root, "workspace-home.css"), "utf8");
+  assert.match(css, /body\.app-mode \.decision-flow\s*\{[^}]*display:\s*grid/);
+  assert.match(css, /body\.app-mode \.decision-flow\s*\{[^}]*grid-template-columns:\s*repeat\(3/);
+  assert.match(css, /body\.app-mode \.decision-flow-step\s*\{[^}]*display:\s*grid/);
+  assert.match(css, /body\.app-mode \.decision-flow-step > div\s*\{[^}]*display:\s*grid/);
+  assert.match(css, /body\.app-mode \.decision-flow-step strong\s*\{[^}]*display:\s*block/);
+  assert.match(css, /body\.app-mode \.decision-flow-step small\s*\{[^}]*display:\s*block/);
+  assert.match(css, /@media \(max-width:\s*1050px\)/);
+});
+
+test("console navigation rail carries the same restrained grid surface as the workspace", async () => {
+  const css = await readFile(path.join(root, "workspace-home.css"), "utf8");
+  assert.match(css, /body\.app-mode \.sidebar\s*\{[^}]*background-image:/);
+  assert.match(css, /linear-gradient\(rgba\(112,108,93,.035\) 1px, transparent 1px\)/);
+  assert.match(css, /body\.app-mode \.sidebar \.nav-link\.active\s*\{[^}]*background:\s*rgba\(255,253,248/);
+});
