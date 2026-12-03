@@ -40,9 +40,9 @@ test("mac-style preview controls are real buttons with close, minimize and maxim
     assert.ok(script.includes('action === "' + action + '"'), "missing action handler: " + action);
   }
   assert.match(html, /id="lm-preview-reopen"/);
-  assert.match(css, /\.lm-window-close\s*\{\s*background:#ff6058/);
-  assert.match(css, /\.lm-window-minimize\s*\{\s*background:#ffbd2e/);
-  assert.match(css, /\.lm-window-maximize\s*\{\s*background:#28c840/);
+  assert.match(css, /\.lm-window-controls\s+\.lm-window-close\s*\{\s*background:#ff6058/);
+  assert.match(css, /\.lm-window-controls\s+\.lm-window-minimize\s*\{\s*background:#ffbd2e/);
+  assert.match(css, /\.lm-window-controls\s+\.lm-window-maximize\s*\{\s*background:#28c840/);
 });
 
 test("examples are labelled and are never automatically submitted", async () => {
