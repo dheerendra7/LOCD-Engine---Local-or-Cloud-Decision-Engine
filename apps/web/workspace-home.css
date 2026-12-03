@@ -269,3 +269,123 @@ body.app-mode .content { padding-top: 28px; }
   .wh-btn, .wh-shortcut { transition: none; }
   .wh-btn:hover, .wh-shortcut:hover { transform: none; }
 }
+
+
+/* Extend the homepage's quiet architectural grid into the console navigation rail. */
+body.app-mode .sidebar {
+  background-color: rgba(247,246,239,.96);
+  background-image:
+    linear-gradient(rgba(112,108,93,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112,108,93,.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: left top;
+  border-right-color: #d9d7cc;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.74), 8px 0 28px rgba(37,35,27,.018);
+}
+body.app-mode .sidebar .brand {
+  padding-bottom: 25px;
+}
+body.app-mode .sidebar .nav-caption {
+  padding-top: 14px;
+  letter-spacing: .16em;
+}
+body.app-mode .sidebar .nav-link {
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+body.app-mode .sidebar .nav-link.active {
+  border-color: rgba(165,42,52,.13);
+  background: rgba(255,253,248,.82);
+  box-shadow: inset 2px 0 0 #a52a34, 0 2px 7px rgba(45,43,35,.025);
+}
+body.app-mode .sidebar .nav-link.active::before {
+  display: none;
+}
+
+/* The Decision Studio workflow is a 3-step responsive strip, not inline text. */
+body.app-mode .decision-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  margin: 0 0 15px;
+  padding: 0;
+}
+body.app-mode .decision-flow-step {
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 13px 14px;
+  border: 1px solid #dedcd1;
+  border-radius: 10px;
+  background: rgba(251,250,245,.88);
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .24s cubic-bezier(.22,1,.36,1);
+}
+body.app-mode .decision-flow-step + .decision-flow-step {
+  border-left: 1px solid #dedcd1;
+}
+body.app-mode .decision-flow-step > span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid #e4d2cc;
+  border-radius: 8px;
+  background: #f7eeea;
+  color: #96333c;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 760;
+  line-height: 1;
+}
+body.app-mode .decision-flow-step > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+body.app-mode .decision-flow-step strong {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  color: #2c2d27;
+  font-size: 11px;
+  font-weight: 730;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+body.app-mode .decision-flow-step small {
+  display: block;
+  margin: 0;
+  color: #77756c;
+  font-size: 9px;
+  font-weight: 520;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px) {
+  body.app-mode .decision-flow {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  body.app-mode .decision-flow-step {
+    min-height: 0;
+  }
+  body.app-mode .decision-flow-step + .decision-flow-step {
+    border-left: 1px solid #dedcd1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.app-mode .decision-flow-step,
+  body.app-mode .sidebar .nav-link {
+    transition: none !important;
+  }
+  body.app-mode .sidebar .nav-link:hover {
+    transform: none;
+  }
+}
