@@ -8,6 +8,7 @@
   <title>LOCD — Workload Placement Control Plane</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/workspace-home.css">
+  <link rel="stylesheet" href="/home-demos.css">
 </head>
 <body>
   <div id="public-site" class="locd-marketing">
@@ -64,7 +65,11 @@
           <div class="lm-product-visual" aria-label="Illustrative LOCD Decision Studio interface">
             <div class="lm-window-bar">
               <div class="lm-window-brand"><span class="lm-mini-mark">L</span><b>LOCD</b><span class="lm-window-divider">/</span><span>Decision Studio</span></div>
-              <div class="lm-window-controls"><span></span><span></span><span></span></div>
+              <div class="lm-window-controls" role="group" aria-label="Product preview window controls">
+                <button class="lm-window-close" type="button" data-preview-window-action="close" aria-label="Close product preview" title="Close preview"></button>
+                <button class="lm-window-minimize" type="button" data-preview-window-action="minimize" aria-label="Minimize preview window" title="Minimize preview" aria-pressed="false"></button>
+                <button class="lm-window-maximize" type="button" data-preview-window-action="maximize" aria-label="Expand preview window" title="Expand preview" aria-pressed="false"></button>
+              </div>
             </div>
             <div class="lm-product-app">
               <aside class="lm-product-sidebar" aria-hidden="true">
@@ -121,6 +126,7 @@
               </div>
             </div>
           </div>
+          <button id="lm-preview-reopen" class="lm-preview-reopen" type="button" hidden>Reopen product preview</button>
         </div>
 
         <div class="lm-container lm-hero-bottom">
@@ -147,43 +153,58 @@
           </div>
 
           <div class="lm-platform-grid">
-            <article class="lm-platform-card lm-platform-card-wide">
+            <article class="lm-platform-card lm-platform-card-wide" role="button" tabindex="0" data-demo-open="decision-engine" aria-controls="home-demo-page" aria-haspopup="dialog" aria-label="Open decision engine walkthrough">
               <div class="lm-card-top"><span class="lm-card-number">01 / DECISION ENGINE</span><span class="lm-card-symbol">⌁</span></div>
-              <h3>Choose with workload context.</h3>
-              <p>Evaluate workload type, capabilities, latency, cost and privacy requirements against registered infrastructure targets.</p>
-              <div class="lm-card-visual lm-eligibility-visual" aria-hidden="true">
-                <div class="lm-visual-step"><span>WORKLOAD</span><b>llm-inference</b></div><span class="lm-visual-arrow">→</span>
-                <div class="lm-visual-filter"><span>HARD CONSTRAINTS</span><b><i></i><i></i><i></i></b></div><span class="lm-visual-arrow">→</span>
-                <div class="lm-visual-step lm-visual-step-result"><span>ELIGIBLE ROUTES</span><b>Ranked targets</b></div>
+              <h3>Choose a destination only after it qualifies.</h3>
+              <p class="lm-card-description">Describe the workload, its data sensitivity and service limits. LOCD filters out targets that break a hard rule, then scores only the candidates that remain.</p>
+              <div class="lm-card-flow" aria-hidden="true">
+                <div><small>01 / INPUT</small><b>Workload + SLO</b></div>
+                <div><small>02 / CHECK</small><b>Hard constraints</b></div>
+                <div><small>03 / RANK</small><b>Eligible targets</b></div>
+                <div class="lm-card-flow-result"><small>04 / RESULT</small><b>Explainable route</b></div>
               </div>
+              <div class="lm-card-footer"><span>Request → eligibility → ranking → explanation</span><strong>Open walkthrough ↗</strong></div>
             </article>
 
-            <article class="lm-platform-card">
+            <article class="lm-platform-card" role="button" tabindex="0" data-demo-open="policy-control" aria-controls="home-demo-page" aria-haspopup="dialog" aria-label="Open policy control walkthrough">
               <div class="lm-card-top"><span class="lm-card-number">02 / POLICY CONTROL</span><span class="lm-card-symbol">◇</span></div>
-              <h3>Make guardrails explicit.</h3>
-              <p>Apply built-in profiles, tenant policies and request-level overrides for sensitive workloads and operating limits.</p>
-              <div class="lm-policy-tags"><span>local-only</span><span>prefer-local</span><span>private-only</span><span>balanced</span></div>
+              <h3>Make non-negotiable rules stronger than preferences.</h3>
+              <p class="lm-card-description">Define where sensitive workloads may run, which regions are allowed and how fresh target state must be. Preferences influence ranking only after these gates pass.</p>
+              <div class="lm-card-split" aria-hidden="true">
+                <div class="is-hard"><small>HARD RULES</small><p>Allowed modes · regions · privacy · freshness</p></div>
+                <div class="is-soft"><small>SOFT PREFERENCES</small><p>Latency · cost · capacity · reliability weights</p></div>
+              </div>
+              <div class="lm-card-footer"><span>Profiles · custom rules · simulation · rollback</span><strong>Open walkthrough ↗</strong></div>
             </article>
 
-            <article class="lm-platform-card">
-              <div class="lm-card-top"><span class="lm-card-number">03 / EXPLANATION</span><span class="lm-card-symbol">≡</span></div>
-              <h3>See why a route won.</h3>
-              <p>Inspect selected destinations, ranked alternatives, hard rejections and the reasons behind each decision.</p>
-              <div class="lm-explain-lines" aria-hidden="true"><div><i class="lm-line-good"></i><span>Privacy requirement satisfied</span></div><div><i class="lm-line-good"></i><span>Latency within budget</span></div><div><i class="lm-line-muted"></i><span>Alternative rejected by policy</span></div></div>
+            <article class="lm-platform-card" role="button" tabindex="0" data-demo-open="explainability" aria-controls="home-demo-page" aria-haspopup="dialog" aria-label="Open explainability walkthrough">
+              <div class="lm-card-top"><span class="lm-card-number">03 / DECISION EXPLANATION</span><span class="lm-card-symbol">≡</span></div>
+              <h3>Understand the decision—not just the destination name.</h3>
+              <p class="lm-card-description">Inspect why the selected target qualified, which eligible alternatives scored lower and which candidates were rejected before ranking.</p>
+              <div class="lm-card-mini-table" aria-hidden="true">
+                <div><span>SELECTED</span><b>local-gpu</b><em>Eligible</em></div>
+                <div><span>ALTERNATIVE</span><b>private-inference</b><em class="is-muted">Ranked</em></div>
+                <div><span>REJECTED</span><b>cloud-inference</b><em class="is-muted">Policy gate</em></div>
+              </div>
+              <div class="lm-card-footer"><span>Reasons · alternatives · rejected candidates</span><strong>Open walkthrough ↗</strong></div>
             </article>
 
-            <article class="lm-platform-card">
+            <article class="lm-platform-card" role="button" tabindex="0" data-demo-open="hybrid-planning" aria-controls="home-demo-page" aria-haspopup="dialog" aria-label="Open hybrid planning walkthrough">
               <div class="lm-card-top"><span class="lm-card-number">04 / HYBRID PLANNING</span><span class="lm-card-symbol">⇢</span></div>
-              <h3>Validate multi-stage plans.</h3>
-              <p>Model a workload across multiple registered destinations and validate the plan with a dry-run workflow.</p>
-              <div class="lm-hybrid-flow" aria-hidden="true"><span>LOCAL</span><i>→</i><span>PRIVATE</span><i>→</i><span>CLOUD</span></div>
+              <h3>Validate every stage before a workload crosses boundaries.</h3>
+              <p class="lm-card-description">Map an ordered workload across distinct targets. Set the purpose and data sensitivity for each stage, then validate policy, availability and total budget.</p>
+              <div class="lm-card-hybrid-flow" aria-hidden="true"><span>LOCAL / REDACT</span><i>→</i><span>PRIVATE / INFER</span><i>→</i><span>LOCAL / RETURN</span></div>
+              <div class="lm-card-footer"><span>Stage validation · data boundaries · plan estimates</span><strong>Open walkthrough ↗</strong></div>
             </article>
 
-            <article class="lm-platform-card">
-              <div class="lm-card-top"><span class="lm-card-number">05 / OPERATIONS</span><span class="lm-card-symbol">⌗</span></div>
-              <h3>Keep decisions observable.</h3>
-              <p>Review target health, decision activity, reported outcomes, reliability signals and calibration state.</p>
-              <div class="lm-ops-row" aria-hidden="true"><span><i></i> Target registry</span><span><i></i> Decision history</span><span><i></i> Reliability</span></div>
+            <article class="lm-platform-card" role="button" tabindex="0" data-demo-open="operations" aria-controls="home-demo-page" aria-haspopup="dialog" aria-label="Open operations walkthrough">
+              <div class="lm-card-top"><span class="lm-card-number">05 / OPERATIONS &amp; RELIABILITY</span><span class="lm-card-symbol">⌗</span></div>
+              <h3>Operate from measured state, not decorative green indicators.</h3>
+              <p class="lm-card-description">Review target probes, heartbeat freshness, circuit-breaker posture, reported outcomes and calibration. Separate a configured target from one that has been checked recently.</p>
+              <div class="lm-card-status-list" aria-hidden="true">
+                <span><i></i>Probe evidence</span><span><i></i>Decision history</span><span class="is-warning"><i></i>Freshness checks</span>
+              </div>
+              <div class="lm-card-footer"><span>Health · telemetry · reliability · calibration</span><strong>Open walkthrough ↗</strong></div>
             </article>
           </div>
         </div>
@@ -271,6 +292,24 @@
       <div class="lm-container lm-footer-bottom"><span>© LOCD Engine</span><span>Built for infrastructure and platform engineering teams.</span><a href="#home" data-public-top>Back to top ↑</a></div>
     </footer>
   </div>
+
+  <section class="lm-demo-page" id="home-demo-page" role="dialog" aria-modal="true" aria-labelledby="home-demo-title" aria-label="LOCD product walkthrough" tabindex="-1" hidden>
+    <div class="lm-demo-frame">
+      <header class="lm-demo-header">
+        <button class="lm-demo-back" type="button" data-demo-back><span aria-hidden="true">←</span> Back to platform</button>
+        <div class="lm-demo-head-brand"><i aria-hidden="true">L</i> LOCD <span>/ PLATFORM WALKTHROUGHS</span></div>
+        <button class="lm-demo-close" type="button" data-demo-close aria-label="Close walkthrough" title="Close walkthrough">×</button>
+      </header>
+      <div class="lm-demo-layout">
+        <aside class="lm-demo-sidebar" aria-label="Platform walkthrough navigation">
+          <div class="lm-demo-sidebar-label">EXPLORE THE PLATFORM</div>
+          <nav class="lm-demo-navigation" id="home-demo-navigation" aria-label="Choose a walkthrough"></nav>
+          <div class="lm-demo-sidebar-note"><strong>Product guidance, not a live session.</strong>Examples on these pages are illustrative. Your registered targets and API key are used only inside the authenticated console.</div>
+        </aside>
+        <div class="lm-demo-content" id="home-demo-content" tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
 
   <div class="app-shell">
     <aside class="sidebar" aria-label="Primary navigation">
@@ -991,5 +1030,6 @@
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
   <script src="/app.js" defer></script>
   <script src="/workspace-home.js" defer></script>
+  <script src="/home-demos.js" defer></script>
 </body>
 </html>
